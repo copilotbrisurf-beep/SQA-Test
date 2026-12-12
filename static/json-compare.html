@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Compare JSON — QA SOP Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Sora:wght@600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="w-full px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="/static/home.html" aria-label="Kembali ke Menu Utama" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span>
+          </div>
+          <span class="font-title text-title-md">Compare JSON</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span id="operator-pn-label" class="font-mono text-mono-sm">PN —</span>
+          <button type="button" id="logout-button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
+            <span class="font-label text-label-md">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="flex-1 w-full max-w-7xl mx-auto p-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg">Bandingkan JSON</h1>
+          <p class="mt-1 text-body-md text-light-on-surface-variant">Periksa perubahan key, struktur, dan nilai dari dua dokumen JSON.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span id="summary-total" class="px-gutter-sm py-gutter-xs rounded bg-light-primary-container text-light-on-primary-container font-label text-label-md">0 Perbedaan</span>
+          <span id="summary-added" class="px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">+0 Ditambahkan</span>
+          <span id="summary-removed" class="px-gutter-sm py-gutter-xs rounded bg-light-error-container text-light-on-error-container font-label text-label-sm">-0 Dihapus</span>
+          <span id="summary-changed" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">~0 Diubah</span>
+          <button type="button" id="btn-format" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface font-label text-label-md hover:bg-light-surface-container-low">Rapikan JSON</button>
+          <button type="button" id="btn-compare" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">compare_arrows</span>
+            Bandingkan
+          </button>
+        </div>
+      </section>
+      <section class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-md" aria-label="Editor JSON">
+        <label class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-md">JSON Kiri (Baseline)</span>
+          <textarea id="json-left" spellcheck="false" class="w-full min-h-[360px] p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-sm focus:border-light-primary focus:outline-none" placeholder="Tempel JSON baseline di sini"></textarea>
+        </label>
+        <label class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-md">JSON Kanan (Target)</span>
+          <textarea id="json-right" spellcheck="false" class="w-full min-h-[360px] p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-sm focus:border-light-primary focus:outline-none" placeholder="Tempel JSON target di sini"></textarea>
+        </label>
+      </section>
+      <p id="compare-error" class="hidden p-gutter-md rounded border border-light-error bg-light-error-container text-light-on-error-container text-body-sm" role="alert"></p>
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+        <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant bg-light-surface-container-low">
+          <h2 class="font-headline text-headline-md">Ringkasan perubahan path</h2>
+        </header>
+        <div id="diff-results" class="p-gutter-md grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-sm" aria-live="polite">
+          <p class="col-span-full text-body-sm text-light-on-surface-variant">Masukkan dua JSON lalu pilih Bandingkan.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/home.js"></script>
+  <script src="/static/json-compare.js"></script>
+</body>
+</html>

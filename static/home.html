@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Menu Utama — QA SOP Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Sora:wght@600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="w-full px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">apps</span>
+          </div>
+          <span class="font-title text-title-md text-light-on-surface">Menu Utama</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <a href="/login?manage=1" title="Pengaturan Akun" class="flex items-center gap-gutter-xs px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-base text-light-secondary" aria-hidden="true">person</span>
+            <span id="operator-pn-label" class="font-mono text-mono-sm text-light-on-surface whitespace-nowrap">PN —</span>
+          </a>
+          <button type="button" id="logout-button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
+            <span class="font-label text-label-md">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col items-center justify-center p-gutter-xl">
+      <div class="w-full max-w-6xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-on-surface">Pilih Modul Kerja</h1>
+          <p class="text-body-md text-light-on-surface-variant">
+            Pilih API Test untuk menguji layanan lokal, Compare JSON untuk membandingkan payload, atau gunakan modul DB dan SOP yang tersedia.
+          </p>
+        </div>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg" aria-label="Menu modul kerja">
+          <a href="/database" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-8 h-8 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">database</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-light-on-surface">DB Config</h2>
+                <p class="text-body-md text-light-on-surface-variant">
+                  Kelola koneksi database dan jelajahi database, tabel, stored procedure, serta index.
+                </p>
+              </div>
+            </div>
+            <span class="inline-flex items-center justify-center gap-gutter-xs rounded bg-light-primary text-light-on-primary px-3 py-2 font-label text-label-md">
+              Buka DB Config
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+
+          <a href="/static/index.html" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-8 h-8 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">playlist_play</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-light-on-surface">SOP Runner</h2>
+                <p class="text-body-md text-light-on-surface-variant">
+                  Muat SOP dari Confluence, tinjau query, dan jalankan deployment atau rollback.
+                </p>
+              </div>
+            </div>
+            <span class="inline-flex items-center justify-center gap-gutter-xs rounded bg-light-primary text-light-on-primary px-3 py-2 font-label text-label-md">
+              Buka SOP Runner
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+
+          <a href="/static/api-test.html" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-8 h-8 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">send</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-light-on-surface">API Test</h2>
+                <p class="text-body-md text-light-on-surface-variant">Request Builder untuk menyusun dan meninjau skenario pengujian API.</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center justify-center gap-gutter-xs rounded bg-light-primary text-light-on-primary px-3 py-2 font-label text-label-md">
+              Buka API Test
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+
+          <a href="/static/json-compare.html" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="w-8 h-8 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">compare_arrows</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-light-on-surface">Compare JSON</h2>
+                <p class="text-body-md text-light-on-surface-variant">Bandingkan struktur dan nilai dua dokumen JSON.</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center justify-center gap-gutter-xs rounded bg-light-primary text-light-on-primary px-3 py-2 font-label text-label-md">
+              Buka Compare JSON
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/static/home.js"></script>
+</body>
+</html>

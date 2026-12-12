@@ -1,0 +1,29 @@
+{
+  "name": "sop-qa-runner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first deterministic database SOP QA runner",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "npx @tailwindcss/cli -i src/styles.input.css -o static/styles.css && tsc",
+    "start": "node dist/server.js",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/mssql": "^12.3.2",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "html-to-image": "^1.11.13",
+    "mssql": "^12.8.4",
+    "pg": "^8.23.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

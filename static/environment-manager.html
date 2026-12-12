@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Environment Manager — QA SOP Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Sora:wght@600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="w-full px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="/static/home.html" aria-label="Kembali ke Menu Utama" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+          </div>
+          <span class="font-title text-title-md">Environment Manager</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span id="operator-pn-label" class="font-mono text-mono-sm">PN —</span>
+          <button type="button" id="logout-button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
+            <span class="font-label text-label-md">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="flex-1 w-full max-w-6xl mx-auto p-gutter-xl flex flex-col gap-gutter-lg">
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg">Environment Manager</h1>
+            <p class="mt-1 text-body-md text-light-on-surface-variant">Environment dan variabel disimpan lokal di browser ini.</p>
+          </div>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md">Environment aktif</span>
+            <select id="active-environment" class="min-w-52 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest"></select>
+          </label>
+        </div>
+        <div class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface-variant">
+          Jangan simpan password, token, atau secret di sini. Nilai disimpan di localStorage tanpa enkripsi dan belum terhubung ke request runner.
+        </div>
+        <form id="environment-form" class="flex flex-wrap gap-gutter-sm">
+          <label class="sr-only" for="environment-name">Nama environment baru</label>
+          <input id="environment-name" required maxlength="64" placeholder="Nama environment baru" class="flex-1 min-w-48 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest">
+          <button class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md" type="submit">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>
+            Buat Environment
+          </button>
+          <button id="delete-environment" type="button" class="inline-flex items-center gap-gutter-xs px-3 py-2 rounded border border-light-error text-light-error font-label text-label-md">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">delete</span>
+            Hapus Environment
+          </button>
+        </form>
+      </section>
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+        <header class="p-gutter-lg flex flex-wrap items-end justify-between gap-gutter-md border-b border-light-outline-variant bg-light-surface-container-low">
+          <div>
+            <h2 class="font-headline text-headline-md">Variables</h2>
+            <p id="variable-environment-label" class="text-body-sm text-light-on-surface-variant"></p>
+          </div>
+          <form id="variable-form" class="flex flex-wrap gap-gutter-sm">
+            <label class="sr-only" for="variable-key">Key</label>
+            <input id="variable-key" required maxlength="128" placeholder="KEY" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-sm">
+            <label class="sr-only" for="variable-value">Value</label>
+            <input id="variable-value" required placeholder="VALUE" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-sm">
+            <button type="submit" class="px-3 py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-md">Tambah Variable</button>
+          </form>
+        </header>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-md">KEY</th>
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-md">VALUE</th>
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-md">TIPE</th>
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-md">AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="variable-rows" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+        <p id="environment-empty" class="hidden p-gutter-lg text-body-sm text-light-on-surface-variant">Belum ada variable untuk environment ini.</p>
+        <p id="environment-feedback" class="px-gutter-lg py-gutter-sm text-body-sm text-light-on-surface-variant" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+  <script src="/static/home.js"></script>
+  <script src="/static/environment-manager.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Python and local runtime
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+
+# Local secret/config stores and generated root-level artifacts
+.local-secrets/
+.local-data/
+/run-data/
+/evidence/
+*.log
+node_modules/
+dist/
+.playwright-mcp/
+/public/assets/aistudio/Paste_*

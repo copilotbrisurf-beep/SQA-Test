@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Load SOP — QA SOP Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Sora:wght@600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/home-redirect.js"></script>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Top App Shell -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="w-full px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" id="toggle-sidebar-btn" aria-label="Kembali ke Menu Utama" title="Kembali ke Menu Utama" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">home</span>
+          </button>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">terminal</span>
+            </div>
+            <span class="font-title text-title-md text-light-on-surface whitespace-nowrap">QA SOP Runner</span>
+          </div>
+          <span id="top-view-label" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-md whitespace-nowrap">
+            Load SOP &amp; Analisa
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="/login?manage=1" title="Pengaturan Akun &amp; Confluence" class="flex items-center gap-gutter-xs px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-base text-light-secondary" aria-hidden="true">person</span>
+            <span id="operator-pn-label" class="font-mono text-mono-sm text-light-on-surface whitespace-nowrap">PN —</span>
+          </a>
+          <button type="button" id="logout-button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
+            <span class="font-label text-label-md">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SOP Runner Workspace -->
+    <div class="flex-1 flex items-start">
+
+      <!-- Main Workspace -->
+      <main class="flex-1 min-w-0 px-gutter-md py-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- VIEW 1: LOAD SOP & ANALISA WORKSPACE -->
+        <div id="workspace-run-sop" class="flex flex-col gap-gutter-lg">
+
+          <!-- Load SOP Input Card -->
+          <section aria-label="Form Load SOP Confluence" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-headline text-headline-lg text-light-on-surface">
+                Load SOP Confluence
+              </h1>
+              <p class="text-body-md text-light-on-surface-variant">
+                Masukkan tautan halaman SOP Confluence untuk mengelompokkan skrip backup, deployment query database, stored procedure, index, dan rollback.
+              </p>
+            </div>
+
+            <form id="sop-analyze-form" class="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-gutter-md items-end">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Link Confluence SOP</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-lg pointer-events-none">link</span>
+                  <input id="confluence-url" name="confluenceUrl" type="url" placeholder="https://confluence.bri.co.id/spaces/..." required class="w-full pl-10 pr-3 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Link Confluence Target (Evidence)</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-lg pointer-events-none">upload_file</span>
+                  <input id="confluence-evidence-url" name="confluenceEvidenceUrl" type="url" placeholder="https://confluence.bri.co.id/spaces/.../Evidence" class="w-full pl-10 pr-3 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change">
+                </div>
+              </label>
+
+              <button id="btn-analisa" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer transition-colors duration-state-change whitespace-nowrap">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">manage_search</span>
+                <span class="font-label text-label-lg">Analisa</span>
+              </button>
+            </form>
+
+            <!-- Inline Feedback Alert -->
+            <div id="sop-feedback" class="hidden px-3 py-2.5 rounded border text-body-md" role="status" aria-live="polite"></div>
+
+            <!-- Parsed SOP Summary Strip -->
+            <div id="sop-meta-strip" class="hidden pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <div class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-md">Analisa Selesai</span>
+                </div>
+                <span class="text-body-md text-light-on-surface">
+                  SOP: <strong id="meta-sop-title" class="font-label">—</strong>
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface-variant">
+                <label class="inline-flex items-center gap-gutter-xs font-label text-label-md">
+                  <span>Koneksi DB:</span>
+                  <select id="db-connection-select" class="max-w-64 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm cursor-pointer disabled:opacity-50" aria-label="Pilih koneksi database">
+                    <option value="">Memuat koneksi...</option>
+                  </select>
+                </label>
+                <span id="meta-target-ip" class="font-mono text-mono-sm tabular-nums">Target IP: —</span>
+                <span id="meta-schedule" class="text-body-md tabular-nums">Jadwal: —</span>
+                <span id="meta-total-items" class="text-body-md tabular-nums">Total: 0 Item</span>
+                <span class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-md whitespace-nowrap">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">photo_camera</span>
+                  <span>Auto-Capture PNG: Aktif</span>
+                </span>
+                <button type="button" id="btn-upload-captures" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 whitespace-nowrap rounded bg-light-secondary text-light-on-secondary hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed font-label text-label-md cursor-pointer transition-colors duration-state-change" disabled>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">cloud_upload</span>
+                  <span id="btn-upload-captures-label">Kirim Semua Capture ke Confluence (0)</span>
+                </button>
+                <button type="button" id="btn-run-batch-all" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 whitespace-nowrap rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md cursor-pointer transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">play_arrow</span>
+                  <span id="btn-run-batch-all-label">Run Batch Semua SOP (0)</span>
+                </button>
+                <button type="button" id="btn-clear-sop" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 whitespace-nowrap rounded border border-light-error text-light-error hover:bg-light-error-container disabled:opacity-50 font-label text-label-md cursor-pointer transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">delete_sweep</span>
+                  <span>Clear Data SOP</span>
+                </button>
+              </div>
+              <section id="sop-run-summary" class="w-full pt-gutter-md border-t border-light-outline-variant" aria-label="Ringkasan hasil per jenis SOP">
+                <h2 class="mb-gutter-sm font-label text-label-md text-light-on-surface-variant">Ringkasan status per jenis</h2>
+                <div id="sop-run-summary-cards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-sm"></div>
+              </section>
+            </div>
+          </section>
+
+          <!-- Empty State before SOP analysis -->
+          <section id="sop-empty-state" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-3xl text-light-primary" aria-hidden="true">manage_search</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Siap Menganalisa Halaman SOP Confluence</h2>
+            <p class="text-body-md text-light-on-surface-variant max-w-xl">
+              Masukkan tautan halaman SOP Confluence di atas lalu klik <strong>Analisa</strong>. Skrip SQL akan otomatis dikelompokkan ke dalam 6 urutan eksekusi mulai dari SOP Backup hingga Rollback Index.
+            </p>
+          </section>
+
+          <!-- Category Quick Filter Bar -->
+          <nav id="sop-filter-bar" aria-label="Filter Kelompok Hasil Analisa" class="hidden flex-wrap items-center gap-gutter-sm"></nav>
+
+          <!-- 6 Execution Group Cards -->
+          <div id="sop-groups-container" class="flex flex-col gap-gutter-lg"></div>
+        </div>
+
+        <!-- VIEW 2: DATABASE EXPLORER (1 Active Component at a Time) -->
+        <section id="panel-db-detail" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">database</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-gutter-xs">
+                  <h2 id="exp-db-title" class="font-headline text-headline-md text-light-on-surface font-mono">—</h2>
+                  <span id="exp-db-status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Online</span>
+                </div>
+                <p id="exp-db-subtitle" class="font-body text-body-md text-light-on-surface-variant">—</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant">
+              <span id="exp-db-collation" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low">Collation: —</span>
+              <span id="exp-db-size" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low tabular-nums">Size: —</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface">Tables</span>
+              <span id="exp-db-tables-count" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+            </div>
+            <div class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface">Store Procedures</span>
+              <span id="exp-db-sp-count" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+            </div>
+            <div class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface">Indexes</span>
+              <span id="exp-db-idx-count" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-table" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+          <header class="px-gutter-lg py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-secondary text-xl" aria-hidden="true">table_chart</span>
+              <h2 id="active-table-title" class="font-mono text-mono-md font-semibold text-light-on-surface">—</h2>
+            </div>
+            <span id="active-table-meta" class="font-mono text-mono-sm text-light-on-surface-variant">—</span>
+          </header>
+          <div id="active-table-body" class="overflow-x-auto"></div>
+        </section>
+
+        <section id="panel-sp" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-tertiary text-xl" aria-hidden="true">functions</span>
+              <h2 id="active-sp-title" class="font-mono text-mono-md font-semibold text-light-on-surface">—</h2>
+            </div>
+            <button type="button" id="btn-copy-sp" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-variant font-label text-label-md cursor-pointer">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">content_copy</span>
+              <span>Salin Script SP</span>
+            </button>
+          </div>
+          <pre id="active-sp-code" class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface overflow-x-auto leading-relaxed"></pre>
+        </section>
+
+        <section id="panel-index" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-xl" aria-hidden="true">bolt</span>
+              <h2 id="active-index-title" class="font-mono text-mono-md font-semibold text-light-on-surface">—</h2>
+            </div>
+            <span id="active-index-meta" class="font-mono text-mono-sm text-light-on-surface-variant">—</span>
+          </div>
+          <div id="active-index-table" class="overflow-x-auto rounded border border-light-outline-variant"></div>
+          <pre id="active-index-ddl" class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface overflow-x-auto leading-relaxed"></pre>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/session.js"></script>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

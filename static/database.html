@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Konfigurasi DB — QA SOP Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Sora:wght@600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Top App Shell -->
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="w-full px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" id="toggle-sidebar-btn" aria-label="Kembali ke Menu Utama" title="Kembali ke Menu Utama" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">home</span>
+          </button>
+          <a href="/static/home.html" class="flex items-center gap-gutter-sm shrink-0">
+            <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">terminal</span>
+            </div>
+            <span class="font-title text-title-md text-light-on-surface whitespace-nowrap">QA SOP Runner</span>
+          </a>
+          <span id="top-view-label" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-md whitespace-nowrap">
+            Konfigurasi DB
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <a href="/login?manage=1" title="Pengaturan Akun &amp; Confluence" class="flex items-center gap-gutter-xs px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-base text-light-secondary" aria-hidden="true">person</span>
+            <span id="operator-pn-label" class="font-mono text-mono-sm text-light-on-surface whitespace-nowrap">PN —</span>
+          </a>
+          <button type="button" id="logout-button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
+            <span class="font-label text-label-md">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- App Body: Collapsible Side Menu + Main Workspace -->
+    <div class="flex-1 flex items-start">
+
+      <!-- Collapsible Side Menu -->
+      <aside id="side-menu" aria-label="Navigasi &amp; Database Explorer" class="shrink-0 border-r border-light-outline-variant bg-light-surface-container-lowest self-stretch flex flex-col justify-between transition-all duration-state-change" style="width: 224px;">
+        <div class="p-gutter-md flex flex-col gap-gutter-lg">
+          <nav aria-label="Navigasi konfigurasi database" class="flex flex-col gap-gutter-xs">
+            <button type="button" id="nav-konfigurasi-db" aria-current="page" class="flex items-center justify-between px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer transition-colors duration-state-change text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">settings</span>
+                <span>Konfigurasi DB</span>
+              </span>
+              <span id="nav-konfigurasi-badge" class="material-symbols-outlined text-base" aria-hidden="true">chevron_right</span>
+            </button>
+          </nav>
+
+          <!-- DBeaver-style Database Explorer -->
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+            <div class="px-2 flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Database Aktif</span>
+              <span id="sidebar-db-status" class="font-mono text-mono-sm text-light-on-surface-variant">—</span>
+            </div>
+
+            <div id="sidebar-db-tree" class="flex flex-col gap-1.5">
+              <p class="px-2 text-xs text-light-on-surface-variant">Memuat koneksi...</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div id="sidebar-resize-handle" role="separator" aria-label="Ubah lebar side menu" aria-orientation="vertical" aria-valuemin="180" aria-valuemax="640" aria-valuenow="224" tabindex="0" class="w-1 shrink-0 self-stretch bg-light-outline-variant hover:bg-light-primary focus:bg-light-primary focus:outline-none cursor-col-resize touch-none"></div>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 min-w-0 px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- VIEW 1: KONFIGURASI DB -->
+        <div id="konfigurasi-db-main" class="flex flex-col gap-gutter-lg">
+
+          <!-- Page Header -->
+          <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-headline text-headline-lg text-light-on-surface">
+                Konfigurasi Koneksi Database
+              </h1>
+              <p class="text-body-md text-light-on-surface-variant">
+                Kelola daftar server database target, kredensial eksekusi SOP di OS keyring, dan uji konektivitas sebelum menjalankan skrip.
+              </p>
+            </div>
+            <button type="button" id="btn-add-connection" class="inline-flex items-center gap-gutter-xs px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg cursor-pointer transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">add</span>
+              <span>Tambah Koneksi DB</span>
+            </button>
+          </section>
+
+          <!-- Global Status Feedback -->
+          <div id="db-page-feedback" class="hidden px-3 py-2.5 rounded border text-body-md" role="status" aria-live="polite"></div>
+
+          <!-- Active DB Connections Table -->
+          <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+            <header class="px-gutter-lg py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-secondary text-xl" aria-hidden="true">dns</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface">Daftar Koneksi Database</h2>
+                <span id="db-active-count" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-md tabular-nums">0 Koneksi</span>
+              </div>
+            </header>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant uppercase">Nama Koneksi</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant uppercase">Engine</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant uppercase">IP Address / Port</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant uppercase">Database</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant uppercase">Username</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant uppercase">Status</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant uppercase text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="db-connections-tbody" class="divide-y divide-light-outline-variant">
+                  <tr>
+                    <td colspan="7" class="px-gutter-md py-6 text-center text-body-md text-light-on-surface-variant">Memuat daftar koneksi database...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Form Tambah / Edit Koneksi Database -->
+          <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="pb-gutter-sm border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Detail Konfigurasi Koneksi</h2>
+              <span id="db-form-mode" class="font-mono text-mono-sm text-light-secondary">Mode: Koneksi Baru</span>
+            </div>
+
+            <form id="db-config-form" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <input type="hidden" id="cfg-profile-id" value="">
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Nama Koneksi</span>
+                <input id="cfg-label" type="text" maxlength="100" placeholder="BRISURF Primary (QA)" required class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Engine Database</span>
+                <select id="cfg-engine" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                  <option value="mssql">Microsoft SQL Server</option>
+                  <option value="postgresql">PostgreSQL</option>
+                  <option value="mysql">MySQL / MariaDB</option>
+                  <option value="oracle">Oracle Database</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Database Name</span>
+                <input id="cfg-database" type="text" maxlength="128" placeholder="BRISURF" required class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">IP Address / Host</span>
+                <input id="cfg-host" type="text" maxlength="255" placeholder="172.18.141.66" required class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Port</span>
+                <input id="cfg-port" type="number" min="1" max="65535" value="1433" required class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Timeout (Detik)</span>
+                <input id="cfg-timeout" type="number" min="1" max="300" value="30" required class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Username</span>
+                <input id="cfg-username" type="text" maxlength="128" autocomplete="off" placeholder="qa_runner_svc" required class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs md:col-span-2">
+                <span class="font-label text-label-lg text-light-on-surface">Password <span id="cfg-password-hint" class="font-body text-body-md text-light-on-surface-variant font-normal"></span></span>
+                <div class="relative flex items-center">
+                  <input id="cfg-password" type="password" maxlength="512" autocomplete="new-password" placeholder="Masukkan password database" class="w-full pl-3 pr-10 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                  <button type="button" id="toggle-cfg-password" aria-label="Tampilkan atau sembunyikan password" aria-pressed="false" class="absolute right-2.5 inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">
+                    <span class="material-symbols-outlined text-lg" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </label>
+
+              <!-- PostgreSQL SSL Fields (shown when engine === postgresql) -->
+              <label id="cfg-sslmode-wrap" class="hidden flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">SSL Mode</span>
+                <select id="cfg-sslmode" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                  <option value="">Default (hanya loopback)</option>
+                  <option value="verify-full">verify-full (wajib untuk remote)</option>
+                </select>
+              </label>
+
+              <label id="cfg-sslrootcert-wrap" class="hidden flex flex-col gap-gutter-xs md:col-span-2">
+                <span class="font-label text-label-lg text-light-on-surface">Path CA Root Cert (opsional)</span>
+                <input id="cfg-sslrootcert" type="text" maxlength="512" placeholder="D:\certs\ca.crt" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+
+              <div class="md:col-span-3 flex items-center gap-gutter-sm">
+                <input id="cfg-allowlisted" type="checkbox" checked class="h-4 w-4 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <label for="cfg-allowlisted" class="font-label text-label-md text-light-on-surface cursor-pointer">
+                  Aktifkan pada Allowlist Eksekusi SOP
+                </label>
+              </div>
+
+              <div class="md:col-span-3 pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                <span id="conn-feedback" class="font-mono text-mono-sm text-light-on-surface-variant">Siap menyimpan atau menguji koneksi ke OS keyring.</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" id="btn-test-form" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-lg cursor-pointer transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-base text-light-secondary" aria-hidden="true">network_check</span>
+                    <span>Test Koneksi</span>
+                  </button>
+                  <button type="submit" id="btn-save-form" class="inline-flex items-center gap-gutter-xs px-5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg cursor-pointer transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">save</span>
+                    <span>Simpan Konfigurasi</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- VIEW 2: DATABASE EXPLORER (1 Active Component at a Time) -->
+        <section id="panel-db-detail" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">database</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-gutter-xs">
+                  <h2 id="exp-db-title" class="font-headline text-headline-md text-light-on-surface font-mono">—</h2>
+                  <span id="exp-db-status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Online</span>
+                </div>
+                <p id="exp-db-subtitle" class="font-body text-body-md text-light-on-surface-variant">—</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant">
+              <span id="exp-db-collation" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low">Collation: —</span>
+              <span id="exp-db-size" class="px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low tabular-nums">Size: —</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md">
+            <div class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface">Databases</span>
+              <span id="exp-db-databases-count" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+            </div>
+            <div class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface">Tables</span>
+              <span id="exp-db-tables-count" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+            </div>
+            <div class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface">Store Procedures</span>
+              <span id="exp-db-sp-count" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+            </div>
+            <div class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface">Indexes</span>
+              <span id="exp-db-idx-count" class="font-headline text-headline-md text-light-on-surface tabular-nums">0</span>
+            </div>
+          </div>
+
+          <section class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-md text-light-on-surface">Daftar Database Server</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Daftar mengikuti database yang dapat dilihat oleh akun koneksi.</p>
+            <div id="exp-db-databases" class="flex flex-wrap gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Memuat daftar database...</span>
+            </div>
+          </section>
+        </section>
+
+        <section id="panel-table" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+          <header class="px-gutter-lg py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-secondary text-xl" aria-hidden="true">table_chart</span>
+              <h2 id="active-table-title" class="font-mono text-mono-md font-semibold text-light-on-surface">—</h2>
+            </div>
+            <span id="active-table-meta" class="font-mono text-mono-sm text-light-on-surface-variant">—</span>
+          </header>
+          <div id="active-table-body" class="overflow-x-auto"></div>
+        </section>
+
+        <section id="panel-sp" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-tertiary text-xl" aria-hidden="true">functions</span>
+              <h2 id="active-sp-title" class="font-mono text-mono-md font-semibold text-light-on-surface">—</h2>
+            </div>
+            <button type="button" id="btn-copy-sp" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-variant font-label text-label-md cursor-pointer">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">content_copy</span>
+              <span>Salin Definisi / Detail</span>
+            </button>
+          </div>
+          <pre id="active-sp-code" class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface overflow-x-auto leading-relaxed"></pre>
+        </section>
+
+        <section id="panel-index" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-xl" aria-hidden="true">bolt</span>
+              <h2 id="active-index-title" class="font-mono text-mono-md font-semibold text-light-on-surface">—</h2>
+            </div>
+            <span id="active-index-meta" class="font-mono text-mono-sm text-light-on-surface-variant">—</span>
+          </div>
+          <div id="active-index-table" class="overflow-x-auto rounded border border-light-outline-variant"></div>
+          <pre id="active-index-ddl" class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface overflow-x-auto leading-relaxed"></pre>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/session.js"></script>
+  <script src="/static/database.js"></script>
+</body>
+</html>

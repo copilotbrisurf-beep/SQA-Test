@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>API Test — QA SOP Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Sora:wght@600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/api-test.css">
+</head>
+<body class="font-body antialiased">
+  <div class="apit-app">
+    <header class="apit-topbar">
+      <div class="apit-brand">
+        <a href="/static/home.html" class="apit-brand-mark" aria-label="Kembali ke Menu Utama">
+          <span class="material-symbols-outlined" aria-hidden="true">api</span>
+        </a>
+        <span class="apit-brand-name">APIT</span>
+        <span class="apit-divider" aria-hidden="true"></span>
+        <span class="apit-page-title">API Test</span>
+      </div>
+      <div class="apit-topbar-actions">
+        <span class="apit-local-badge"><span aria-hidden="true"></span>Loopback only</span>
+        <span id="operator-pn-label" class="apit-operator">PN —</span>
+        <button type="button" id="logout-button" class="apit-icon-button apit-logout" aria-label="Keluar" title="Keluar">
+          <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="apit-layout">
+      <aside class="apit-sidebar" aria-label="Navigasi API Test">
+        <div class="apit-sidebar-main">
+          <p class="apit-section-label">WORKSPACE</p>
+          <a href="#request-builder" class="apit-nav-item apit-nav-item-active" aria-current="page">
+            <span class="material-symbols-outlined" aria-hidden="true">send</span>
+            <span>Request Builder</span>
+          </a>
+          <a href="/static/json-compare.html" class="apit-nav-item">
+            <span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span>
+            <span>Compare JSON</span>
+          </a>
+
+          <div class="apit-sidebar-divider"></div>
+          <p class="apit-section-label">REQUEST</p>
+          <div class="apit-request-item">
+            <span class="material-symbols-outlined" aria-hidden="true">description</span>
+            <span>Request baru</span>
+            <span class="apit-unsaved-dot" title="Belum disimpan"></span>
+          </div>
+        </div>
+
+        <div class="apit-security-card">
+          <div class="apit-security-heading">
+            <span class="material-symbols-outlined" aria-hidden="true">shield</span>
+            <span>Mode aman</span>
+          </div>
+          <p>Request hanya ke localhost. Cookies browser dan redirect tidak diizinkan.</p>
+          <a href="/static/home.html" class="apit-home-link">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            Kembali ke menu
+          </a>
+        </div>
+      </aside>
+
+      <main class="apit-main" id="request-builder">
+        <section class="apit-request-pane" aria-label="Request Builder">
+          <div class="apit-request-tabbar">
+            <div class="apit-request-tab" aria-current="page">
+              <span class="apit-method-indicator">GET</span>
+              <span>Request baru</span>
+            </div>
+            <button type="button" id="reset-request" class="apit-subtle-button" title="Bersihkan request">
+              <span class="material-symbols-outlined" aria-hidden="true">add</span>
+              <span>Request baru</span>
+            </button>
+          </div>
+
+          <form id="api-request-form" class="apit-request-form">
+            <div class="apit-url-row">
+              <label class="apit-method-wrap">
+                <span class="apit-sr-only">Method</span>
+                <select id="request-method" aria-label="Method">
+                  <option>GET</option>
+                  <option>POST</option>
+                  <option>PUT</option>
+                  <option>PATCH</option>
+                  <option>DELETE</option>
+                  <option>HEAD</option>
+                  <option>OPTIONS</option>
+                </select>
+              </label>
+              <label class="apit-url-wrap">
+                <span class="apit-sr-only">URL (loopback saja)</span>
+                <input id="request-url" type="url" required value="http://localhost:3000/healthz" placeholder="http://localhost:3000/healthz" autocomplete="url" spellcheck="false">
+              </label>
+              <button id="send-request" type="submit" class="apit-send-button">
+                <span class="material-symbols-outlined" aria-hidden="true">send</span>
+                <span>Kirim</span>
+              </button>
+            </div>
+
+            <section class="apit-config" aria-label="Konfigurasi request">
+              <div id="request-config-tablist" class="apit-tabbar" role="tablist" aria-label="Konfigurasi request">
+                <button type="button" role="tab" id="req-tab-params" aria-controls="req-panel-params" aria-selected="true" data-req-tab="params">Params</button>
+                <button type="button" role="tab" id="req-tab-headers" aria-controls="req-panel-headers" aria-selected="false" data-req-tab="headers">Headers <span id="header-count" class="apit-tab-count">1</span></button>
+                <button type="button" role="tab" id="req-tab-body" aria-controls="req-panel-body" aria-selected="false" data-req-tab="body">Body</button>
+              </div>
+
+              <div role="tabpanel" id="req-panel-params" aria-labelledby="req-tab-params" class="apit-config-panel">
+                <div class="apit-panel-heading">
+                  <div>
+                    <h2>Query Parameters</h2>
+                    <p>Parameter aktif ditambahkan ke URL sebelum request dikirim.</p>
+                  </div>
+                  <button type="button" id="add-param" class="apit-outline-button">
+                    <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                    Tambah param
+                  </button>
+                </div>
+                <div class="apit-table-wrap">
+                  <table class="apit-table">
+                    <thead>
+                      <tr><th class="apit-check-col">Aktif</th><th>Key</th><th>Value</th><th>Description</th><th class="apit-action-col"></th></tr>
+                    </thead>
+                    <tbody id="param-rows"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div role="tabpanel" id="req-panel-headers" aria-labelledby="req-tab-headers" class="apit-config-panel" hidden>
+                <div class="apit-panel-heading">
+                  <div>
+                    <h2>Request Headers</h2>
+                    <p>Header yang aktif akan dikirim bersama request.</p>
+                  </div>
+                  <button type="button" id="add-header" class="apit-outline-button">
+                    <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                    Tambah header
+                  </button>
+                </div>
+                <div class="apit-table-wrap">
+                  <table class="apit-table">
+                    <thead>
+                      <tr><th class="apit-check-col">Aktif</th><th>Header</th><th>Value</th><th class="apit-action-col"></th></tr>
+                    </thead>
+                    <tbody id="request-headers-list"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div role="tabpanel" id="req-panel-body" aria-labelledby="req-tab-body" class="apit-config-panel" hidden>
+                <div class="apit-panel-heading">
+                  <div>
+                    <h2>Request Body</h2>
+                    <p>Body mentah dikirim untuk method selain GET dan HEAD.</p>
+                  </div>
+                  <span class="apit-format-badge">RAW · JSON</span>
+                </div>
+                <textarea id="request-body" class="apit-code-input" rows="7" spellcheck="false" placeholder='{"example": true}' aria-label="Request body"></textarea>
+              </div>
+            </section>
+          </form>
+
+          <p id="request-feedback" class="apit-feedback" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <section id="response-panel" class="apit-response-pane" aria-label="Response">
+          <div class="apit-response-toolbar">
+            <div id="response-viewer-tablist" class="apit-tabbar apit-response-tabs" role="tablist" aria-label="Response viewer">
+              <button type="button" role="tab" id="resp-tab-body" aria-controls="resp-panel-body" aria-selected="true" data-resp-tab="body">Response</button>
+              <button type="button" role="tab" id="resp-tab-headers" aria-controls="resp-panel-headers" aria-selected="false" data-resp-tab="headers">Headers</button>
+            </div>
+            <div id="response-meta" class="apit-response-meta" hidden>
+              <span id="response-status" class="apit-status-badge"></span>
+              <span id="response-duration"></span>
+              <span id="response-size"></span>
+            </div>
+          </div>
+          <div class="apit-response-content">
+            <div role="tabpanel" id="resp-panel-body" aria-labelledby="resp-tab-body" class="apit-response-panel">
+              <div id="response-empty" class="apit-response-empty">
+                <span class="material-symbols-outlined" aria-hidden="true">data_object</span>
+                <h2>Belum ada response</h2>
+                <p>Isi URL loopback, lalu pilih <strong>Kirim</strong> untuk melihat hasil request.</p>
+              </div>
+              <div id="response-body-wrap" class="apit-response-body-wrap" hidden>
+                <div class="apit-response-panel-heading">
+                  <span>Response Body</span>
+                  <button type="button" id="copy-response" class="apit-copy-button">
+                    <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+                    Salin response
+                  </button>
+                </div>
+                <pre id="response-body" class="apit-response-body"></pre>
+              </div>
+            </div>
+            <div role="tabpanel" id="resp-panel-headers" aria-labelledby="resp-tab-headers" class="apit-response-panel" hidden>
+              <div id="response-headers-empty" class="apit-response-empty">
+                <span class="material-symbols-outlined" aria-hidden="true">table_rows</span>
+                <h2>Headers belum tersedia</h2>
+                <p>Kirim request untuk melihat response headers yang diizinkan oleh browser.</p>
+              </div>
+              <div id="response-headers-wrap" class="apit-table-wrap" hidden>
+                <table class="apit-table">
+                  <thead><tr><th>Header</th><th>Value</th></tr></thead>
+                  <tbody id="response-headers"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="/static/home.js"></script>
+  <script src="/static/api-test.js"></script>
+</body>
+</html>

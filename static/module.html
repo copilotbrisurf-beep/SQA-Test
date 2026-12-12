@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Modul — QA SOP Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Sora:wght@600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="w-full px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="/static/home.html" aria-label="Kembali ke Menu Utama" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">apps</span>
+            </div>
+            <span class="font-title text-title-md">QA SOP Runner</span>
+          </div>
+          <span id="module-title" class="px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-md">Modul</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span id="operator-pn-label" class="font-mono text-mono-sm">PN —</span>
+          <button type="button" id="logout-button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
+            <span class="font-label text-label-md">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="flex-1 w-full max-w-5xl mx-auto p-gutter-xl flex flex-col gap-gutter-lg">
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center">
+            <span id="module-icon" class="material-symbols-outlined text-2xl" aria-hidden="true">construction</span>
+          </div>
+          <div>
+            <h1 id="module-heading" class="font-headline text-headline-lg">Modul</h1>
+            <p id="module-description" class="text-body-md text-light-on-surface-variant"></p>
+          </div>
+        </div>
+        <div class="p-gutter-lg rounded border border-light-outline-variant bg-light-surface-container-low flex items-start gap-gutter-sm" role="status">
+          <span class="material-symbols-outlined text-light-primary" aria-hidden="true">info</span>
+          <p id="module-status" class="text-body-md text-light-on-surface-variant"></p>
+        </div>
+        <a href="/static/home.html" class="inline-flex items-center gap-gutter-xs self-start text-light-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">apps</span>
+          Kembali ke Menu Utama
+        </a>
+      </section>
+    </main>
+  </div>
+  <script src="/static/home.js"></script>
+  <script src="/static/module.js"></script>
+</body>
+</html>
